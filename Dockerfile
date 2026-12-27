@@ -18,6 +18,7 @@ FROM node:20-bookworm-slim AS runtime
 
 RUN apt-get update \
   && apt-get install -y --no-install-recommends ffmpeg libheif-examples ca-certificates \
+  && (apt-cache show libheif-plugin-x265 >/dev/null 2>&1 && apt-get install -y --no-install-recommends libheif-plugin-x265 libheif-plugin-libde265 || true) \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -35,6 +36,7 @@ ENV NODE_ENV=production \
     PORT=3020 \
     HOST=0.0.0.0 \
     TEMP_DIR=/var/lib/media-tools/tmp \
+    TMPDIR=/var/lib/media-tools/tmp \
     MAX_FILE_SIZE_MB=1024 \
     VIDEO_CONCURRENCY=1 \
     MEDIA_CONCURRENCY=2 \

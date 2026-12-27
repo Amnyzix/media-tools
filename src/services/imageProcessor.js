@@ -30,12 +30,31 @@ async function commandExists(cmd, args = ['--version']) {
   }
 }
 
+async function heifEncHasHevcEncoder() {
+  try {
+    const { stdout } = await execFileAsync('heif-enc', ['--list-encoders']);
+    const lines = String(stdout || '').split(/\r?\n/);
+    const headerIdx = lines.findIndex((line) => /HEVC encoders:/i.test(line));
+    if (headerIdx === -1) return true;
+    for (let i = headerIdx + 1; i < lines.length; i += 1) {
+      const trimmed = lines[i].trim();
+      if (!trimmed) continue;
+      if (/^[A-Za-z0-9/+\s-]+encoders:/i.test(trimmed)) return false;
+      return true;
+    }
+    return false;
+  } catch {
+    return true;
+  }
+}
+
 export async function detectHeifCapabilities() {
   if (cachedHeifCaps) return cachedHeifCaps;
-  const [heifEnc, heifConvert] = await Promise.all([
+  const [heifEncBin, heifConvert] = await Promise.all([
     commandExists('heif-enc', ['--version']),
     commandExists('heif-convert', ['--version']),
   ]);
+  const heifEnc = heifEncBin ? await heifEncHasHevcEncoder() : false;
   const sharpHeifEncode = Boolean(sharp.format?.heif?.output?.file);
   const sharpHeifDecode = Boolean(sharp.format?.heif?.input?.file);
 
@@ -196,7 +215,19 @@ async function writeWithFormat(pipeline, formatMeta, quality, outputPath, tempDi
       const tempPng = path.join(tempDir, `heif-src-${Date.now()}-${Math.random().toString(16).slice(2)}.png`);
       try {
         await pipeline.png({ compressionLevel: 2 }).toFile(tempPng);
-        await execFileAsync('heif-enc', ['-q', String(q), '-o', outputPath, tempPng]);
+        try {
+          await execFileAsync('heif-enc', ['-q', String(q), '-o', outputPath, tempPng]);
+        } catch (heifErr) {
+          const detail = String(`${heifErr?.message || ''} ${heifErr?.stderr || ''}`);
+          if (/no hevc encoder available|unsupported.*hevc|encoder.*not available/i.test(detail)) {
+            const err = new Error(
+              'HEIC encoding is not available on this host (missing libheif x265 HEVC encoder plugin). Install libheif-plugin-x265 or run the official Docker image.'
+            );
+            err.statusCode = 422;
+            throw err;
+          }
+          throw heifErr;
+        }
       } finally {
         await fsp.rm(tempPng, { force: true }).catch(() => {});
       }

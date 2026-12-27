@@ -21,7 +21,7 @@ jobs:
       - name: Install FFmpeg and libheif tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg libheif-examples
+          sudo apt-get install -y --no-install-recommends ffmpeg libheif-examples libheif-plugin-x265 libheif-plugin-libde265
 
       - name: Install dependencies
         run: |
