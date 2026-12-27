@@ -1,0 +1,36 @@
+services:
+  media-tools:
+    image: ghcr.io/amnyzix/media-tools:latest
+    container_name: media-tools
+    restart: unless-stopped
+    ports:
+      - "3020:3020"
+    environment:
+      PORT: "3020"
+      MAX_FILE_SIZE_MB: "1024"
+      TEMP_DIR: "/var/lib/media-tools/tmp"
+      VIDEO_CONCURRENCY: "1"
+      MEDIA_CONCURRENCY: "2"
+      JOB_TTL_MINUTES: "30"
+      FFMPEG_HWACCEL: "none"
+      VAAPI_DEVICE: "/dev/dri/renderD128"
+    volumes:
+      # Named disk volume (never tmpfs/RAM) for large streaming uploads and outputs.
+      - media_tools_tmp:/var/lib/media-tools/tmp
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+    # Optional VAAPI hardware acceleration (Intel / AMD):
+    # 1. Set FFMPEG_HWACCEL: "vaapi" above
+    # 2. Uncomment the devices block below and ensure group access to /dev/dri/renderD128
+    # devices:
+    #   - /dev/dri:/dev/dri
+    # group_add:
+    #   - "render"
+
+volumes:
+  media_tools_tmp:

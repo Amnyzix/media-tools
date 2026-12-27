@@ -1,0 +1,9 @@
+node_modules/
+public/assets/styles.css
+public/assets/lucide-icons.js
+public/assets/asset-manifest.json
+.tmp-test*/
+tmp/
+.env
+*.log
+.DS_Store

@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --surface-bg: #f3f4f6;
+    --surface-panel: #ffffff;
+    --surface-subtle: #f5f5f5;
+    --surface-border: #e5e5e5;
+    --text-primary: #171717;
+    --text-secondary: #525252;
+    --text-muted: #737373;
+    --accent-bg: #7c3aed;
+    --accent-fg: #ffffff;
+  }
+
+  .dark {
+    --surface-bg: #0a0a0a;
+    --surface-panel: #141414;
+    --surface-subtle: #1c1c1c;
+    --surface-border: #262626;
+    --text-primary: #f5f5f5;
+    --text-secondary: #a3a3a3;
+    --text-muted: #737373;
+    --accent-bg: #7c3aed;
+    --accent-fg: #ffffff;
+  }
+
+  html,
+  body {
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark body {
+    background-image: radial-gradient(ellipse 80% 45% at 50% -15%, rgba(139, 92, 246, 0.14), transparent);
+    background-repeat: no-repeat;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #7c3aed;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .mls-card {
+    @apply rounded-2xl border border-neutral-200/90 bg-white shadow-sm dark:border-carbon-700 dark:bg-carbon-900;
+  }
+
+  .mls-panel-subtle {
+    @apply rounded-xl border border-neutral-200 bg-neutral-50 dark:border-carbon-700 dark:bg-carbon-850;
+  }
+
+  .mls-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .mls-btn-primary {
+    @apply mls-btn bg-violet-600 text-white hover:bg-violet-700 dark:bg-violet-600 dark:text-white dark:hover:bg-violet-500;
+  }
+
+  .mls-btn-secondary {
+    @apply mls-btn border border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-100 dark:border-carbon-600 dark:bg-carbon-800 dark:text-neutral-100 dark:hover:bg-carbon-700;
+  }
+
+  .mls-btn-ghost {
+    @apply mls-btn text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-carbon-800 dark:hover:text-neutral-100;
+  }
+
+  .mls-btn-danger {
+    @apply mls-btn border border-red-300 bg-red-50 text-red-700 hover:bg-red-100 dark:border-red-900/70 dark:bg-red-950/50 dark:text-red-300 dark:hover:bg-red-950;
+  }
+
+  .mls-input {
+    @apply w-full rounded-xl border border-neutral-300 bg-white px-3.5 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none dark:border-carbon-600 dark:bg-carbon-850 dark:text-neutral-100 dark:placeholder:text-neutral-500;
+  }
+
+  .mls-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400;
+  }
+
+  .mls-chip {
+    @apply inline-flex items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 px-3.5 py-2 text-sm font-medium text-neutral-700 transition-colors dark:border-carbon-700 dark:bg-carbon-850 dark:text-neutral-300;
+  }
+
+  .mls-chip-active {
+    @apply border-violet-600 bg-violet-600 text-white hover:border-violet-700 hover:bg-violet-700 hover:text-white dark:border-violet-500 dark:bg-violet-600 dark:text-white dark:hover:bg-violet-500 dark:hover:text-white;
+  }
+}
+
+.mls-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #d4d4d4;
+}
+
+.dark .mls-range {
+  background: #333333;
+}
+
+.mls-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #7c3aed;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.dark .mls-range::-webkit-slider-thumb {
+  background: #8b5cf6;
+  border: 2px solid #0a0a0a;
+}
+
+.mls-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #7c3aed;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.dark .mls-range::-moz-range-thumb {
+  background: #8b5cf6;
+  border: 2px solid #0a0a0a;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,11 @@
+node_modules
+.git
+.github
+test
+tmp
+.tmp-test*
+.env
+*.log
+README.md
+docker-compose.yml
+.DS_Store

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="mls-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#mls-bg)"/>
+  <rect x="28" y="22" width="58" height="74" rx="11" fill="#ffffff" fill-opacity="0.34"/>
+  <rect x="42" y="32" width="60" height="74" rx="11" fill="#ffffff"/>
+  <path d="M63 48.5C63 46.9 64.8 45.9 66.2 46.7L84.4 57.2C85.8 58 85.8 60 84.4 60.8L66.2 71.3C64.8 72.1 63 71.1 63 69.5V48.5Z" fill="#7c3aed"/>
+  <rect x="53" y="80" width="23" height="6" rx="3" fill="#a78bfa"/>
+  <rect x="53" y="90" width="16" height="6" rx="3" fill="#c4b5fd"/>
+  <circle cx="86" cy="91" r="7" fill="#7c3aed"/>
+</svg>
