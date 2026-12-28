@@ -29,8 +29,6 @@ const state = {
   eventSource: null,
 };
 
-let navLinksEl = null;
-let mobileNavEl = null;
 let themeBtnIconSlot = null;
 let mainEl = null;
 let controlsSlot = null;
@@ -563,161 +561,85 @@ function triggerDownload() {
   renderMain();
 }
 
-function renderTopNav() {
-  if (navLinksEl) {
-    clear(navLinksEl);
-    let lastPole = null;
-    for (const tool of VISIBLE_TOOLS) {
-      if (lastPole && tool.pole !== lastPole) {
-        navLinksEl.appendChild(
-          el('span', { className: 'mx-1 h-4 w-px shrink-0 bg-neutral-200 dark:bg-carbon-700', 'aria-hidden': 'true' })
-        );
-      }
-      lastPole = tool.pole;
-      const active = tool.id === state.activeToolId;
-      navLinksEl.appendChild(
-        el(
-          'button',
-          {
-            type: 'button',
-            title: tool.title,
-            'aria-current': active ? 'page' : null,
-            className: `whitespace-nowrap rounded-lg px-1.5 py-1.5 text-[12.5px] transition-colors xl:px-2.5 xl:text-sm ${
-              active
-                ? tool.theme.navActiveClass
-                : 'font-medium text-neutral-600 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-carbon-800'
-            }`,
-            onClick: () => selectTool(tool.id),
-          },
-          tool.shortTitle
-        )
-      );
-    }
-  }
-
-  if (mobileNavEl) {
-    clear(mobileNavEl);
-    const homeActive = state.activeToolId === null;
-    mobileNavEl.appendChild(
-      el(
-        'button',
-        {
-          type: 'button',
-          'aria-current': homeActive ? 'page' : null,
-          className: `whitespace-nowrap rounded-full px-3 py-1.5 text-xs transition-colors ${
-            homeActive
-              ? 'bg-violet-50 font-semibold text-violet-700 dark:bg-violet-950/60 dark:text-violet-300'
-              : 'bg-neutral-100/70 font-medium text-neutral-600 dark:bg-carbon-800/70 dark:text-neutral-300'
-          }`,
-          onClick: goHome,
-        },
-        'Home'
-      )
-    );
-    for (const tool of VISIBLE_TOOLS) {
-      const active = tool.id === state.activeToolId;
-      mobileNavEl.appendChild(
-        el(
-          'button',
-          {
-            type: 'button',
-            title: tool.title,
-            'aria-current': active ? 'page' : null,
-            className: `whitespace-nowrap rounded-full px-3 py-1.5 text-xs transition-colors ${
-              active
-                ? tool.theme.mobileNavActiveClass
-                : 'bg-neutral-100/70 font-medium text-neutral-600 dark:bg-carbon-800/70 dark:text-neutral-300'
-            }`,
-            onClick: () => selectTool(tool.id),
-          },
-          tool.shortTitle
-        )
-      );
-    }
-  }
-}
-
 function renderHomeView() {
-  const container = el('div', { className: 'mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-10 lg:py-8' });
+  const container = el('div', {
+    className: 'mx-auto w-full max-w-7xl px-5 py-6 sm:px-8 sm:py-8 animate-fadeIn',
+  });
 
-  const filters = [
-    { id: 'all', label: 'All tools' },
-    ...TOOL_GROUPS.filter((g) => VISIBLE_TOOLS.some((t) => t.pole === g.id)).map((g) => ({
-      id: g.id,
-      label: g.label,
-    })),
-  ];
-
-  const filterBar = el(
+  const pillars = el(
     'div',
-    { className: 'mb-6 flex flex-wrap items-center justify-center gap-2' },
-    filters.map((f) => {
-      const active = state.homeFilter === f.id;
+    { className: 'grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-8' },
+    TOOL_GROUPS.map((group) => {
+      const groupTools = VISIBLE_TOOLS.filter((t) => t.pole === group.id);
+      if (groupTools.length === 0) return null;
+
       return el(
-        'button',
-        {
-          type: 'button',
-          className: `rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
-            active
-              ? 'border-violet-600 bg-violet-600 text-white dark:border-violet-500 dark:bg-violet-600 dark:text-white'
-              : 'border-neutral-200 bg-white text-neutral-600 hover:border-violet-400 hover:text-violet-600 dark:border-carbon-700 dark:bg-carbon-900 dark:text-neutral-400 dark:hover:border-violet-500 dark:hover:text-violet-400'
-          }`,
-          onClick: () => {
-            state.homeFilter = f.id;
-            renderMain();
-          },
-        },
-        f.label
+        'section',
+        { className: 'flex flex-col' },
+        el(
+          'div',
+          { className: 'mb-4 flex items-center justify-between border-b border-neutral-200/80 pb-3 dark:border-carbon-800' },
+          el(
+            'div',
+            { className: 'flex items-center gap-2' },
+            icon(group.icon, 'h-[18px] w-[18px] text-violet-600 dark:text-violet-400'),
+            el(
+              'h2',
+              { className: 'font-display text-[13px] font-bold uppercase tracking-[0.12em] text-neutral-600 dark:text-neutral-300' },
+              group.label
+            )
+          ),
+          el(
+            'span',
+            { className: 'font-mono text-xs tabular-nums text-neutral-400 dark:text-neutral-500' },
+            String(groupTools.length)
+          )
+        ),
+        el(
+          'div',
+          { className: 'space-y-3' },
+          groupTools.map((tool) =>
+            el(
+              'button',
+              {
+                type: 'button',
+                className:
+                  'group flex w-full items-start gap-4 rounded-2xl border border-neutral-200/75 bg-white p-4 text-left shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors duration-150 hover:border-neutral-300 hover:bg-neutral-50/40 dark:border-carbon-800 dark:bg-carbon-900 dark:hover:border-carbon-600 dark:hover:bg-carbon-850/60 sm:p-5',
+                onClick: () => selectTool(tool.id),
+              },
+              el(
+                'div',
+                {
+                  className:
+                    'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-neutral-200/80 bg-neutral-50 text-neutral-700 transition-colors duration-150 group-hover:border-neutral-300 group-hover:text-violet-600 dark:border-carbon-700 dark:bg-carbon-850 dark:text-neutral-200 dark:group-hover:border-carbon-600 dark:group-hover:text-violet-400',
+                },
+                icon(tool.icon, 'h-6 w-6')
+              ),
+              el(
+                'div',
+                { className: 'min-w-0 flex-1' },
+                el(
+                  'div',
+                  {
+                    className:
+                      'font-display text-[17px] font-semibold leading-snug tracking-[-0.015em] text-neutral-900 dark:text-neutral-100 sm:text-[18px]',
+                  },
+                  tool.title
+                ),
+                el(
+                  'p',
+                  { className: 'mt-1 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400' },
+                  tool.description
+                )
+              )
+            )
+          )
+        )
       );
     })
   );
 
-  const displayedTools =
-    state.homeFilter === 'all'
-      ? VISIBLE_TOOLS
-      : VISIBLE_TOOLS.filter((t) => t.pole === state.homeFilter);
-
-  const grid = el(
-    'div',
-    { className: 'grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3' },
-    displayedTools.map((tool) =>
-      el(
-        'button',
-        {
-          type: 'button',
-          className: `group flex flex-col items-start rounded-xl border border-neutral-200 bg-white p-5 text-left shadow-sm transition-all hover:shadow-md dark:border-carbon-800 dark:bg-carbon-900 sm:p-6 ${tool.theme.cardHoverClass}`,
-          onClick: () => selectTool(tool.id),
-        },
-        el(
-          'div',
-          {
-            className: `mb-4 flex h-12 w-12 items-center justify-center rounded-lg transition-colors sm:h-14 sm:w-14 ${tool.badgeClass} ${tool.theme.iconHoverClass}`,
-          },
-          icon(tool.icon, 'h-7 w-7 sm:h-8 sm:w-8')
-        ),
-        el(
-          'h2',
-          {
-            className: `text-lg font-bold text-neutral-900 transition-colors dark:text-neutral-100 sm:text-xl ${tool.theme.titleHoverClass}`,
-          },
-          tool.title
-        ),
-        el(
-          'p',
-          { className: 'mt-1.5 text-sm text-neutral-500 dark:text-neutral-400' },
-          tool.description
-        )
-      )
-    )
-  );
-
-  const hint = el(
-    'p',
-    { className: 'mt-10 text-center text-xs text-neutral-400 dark:text-neutral-500' },
-    'Drop image, audio, or video files anywhere on this page to get started.'
-  );
-
-  container.append(filterBar, grid, hint);
+  container.append(pillars);
   return container;
 }
 
@@ -786,7 +708,7 @@ function renderFilesSection(tool) {
             'div',
             { className: 'mt-0.5 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400' },
             el('span', {}, 'Chained from previous step (no re-upload)'),
-            el('span', { className: 'font-mono' }, formatBytes(state.chainedSource.size))
+            el('span', { className: 'font-mono tabular-nums' }, formatBytes(state.chainedSource.size))
           )
         )
       ),
@@ -858,12 +780,12 @@ function renderFilesSection(tool) {
       el(
         'div',
         { className: 'mt-0.5 flex flex-wrap items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400' },
-        el('span', { className: 'font-mono' }, formatBytes(totalSize)),
+        el('span', { className: 'font-mono tabular-nums' }, formatBytes(totalSize)),
         state.mediaMeta?.width && state.mediaMeta?.height
-          ? el('span', { className: 'font-mono' }, `${state.mediaMeta.width}x${state.mediaMeta.height}`)
+          ? el('span', { className: 'font-mono tabular-nums' }, `${state.mediaMeta.width}x${state.mediaMeta.height}`)
           : null,
         state.mediaMeta?.duration
-          ? el('span', { className: 'font-mono' }, formatDuration(state.mediaMeta.duration))
+          ? el('span', { className: 'font-mono tabular-nums' }, formatDuration(state.mediaMeta.duration))
           : null,
         count > 1 ? el('span', {}, 'Exported together as a ZIP archive') : null
       )
@@ -1081,7 +1003,7 @@ function renderProgressPanel(tool) {
           stageLabel
         )
       ),
-      el('span', { id: 'mls-progress-pct', className: `font-mono text-sm font-semibold ${tool.theme.accentTextClass}` }, `${pct}%`)
+      el('span', { id: 'mls-progress-pct', className: `font-mono text-sm font-semibold tabular-nums ${tool.theme.accentTextClass}` }, `${pct}%`)
     ),
     el(
       'div',
@@ -1135,12 +1057,12 @@ function renderResultPanel(tool) {
           el(
             'div',
             { className: 'mt-1 flex flex-wrap items-center gap-2 text-xs text-neutral-600 dark:text-neutral-400' },
-            el('span', { className: 'font-mono' }, formatBytes(result.size)),
+            el('span', { className: 'font-mono tabular-nums' }, formatBytes(result.size)),
             sizeDiff !== null && !Number.isNaN(sizeDiff)
               ? el(
                   'span',
                   {
-                    className: `rounded-md px-1.5 py-0.5 font-mono text-[11px] font-medium ${
+                    className: `rounded-md px-1.5 py-0.5 font-mono text-[11px] font-medium tabular-nums ${
                       sizeDiff <= 0
                         ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                         : 'bg-neutral-200 text-neutral-700 dark:bg-carbon-800 dark:text-neutral-300'
@@ -1231,38 +1153,64 @@ function renderToolView(tool) {
 
   const container = el('div', {
     className: isEditing
-      ? 'mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 sm:py-6'
-      : 'mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-10',
+      ? 'mx-auto w-full max-w-6xl px-5 py-6 sm:px-8 animate-fadeIn'
+      : 'mx-auto w-full max-w-3xl px-5 py-8 sm:px-8 sm:py-10 animate-fadeIn',
   });
+
+  const siblings = VISIBLE_TOOLS.filter((t) => t.pole === tool.pole);
+  const siblingPills = el(
+    'div',
+    { className: 'flex items-center gap-1 overflow-x-auto no-scrollbar' },
+    siblings.map((sib) => {
+      const active = sib.id === tool.id;
+      return el(
+        'button',
+        {
+          type: 'button',
+          className: `whitespace-nowrap rounded-lg px-2.5 py-1 text-xs transition-colors ${
+            active
+              ? tool.theme.navActiveClass
+              : 'font-medium text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-carbon-850 dark:hover:text-neutral-100'
+          }`,
+          onClick: () => {
+            if (!active) selectTool(sib.id, { preserveFiles: sib.inputKind === tool.inputKind && hasInput });
+          },
+        },
+        sib.shortTitle
+      );
+    })
+  );
+
+  const toolTopBar = el(
+    'div',
+    { className: 'mb-5 flex flex-wrap items-center justify-between gap-3' },
+    el(
+      'button',
+      {
+        type: 'button',
+        className: `inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-medium text-neutral-500 transition-colors hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-carbon-850 ${tool.theme.titleHoverClass}`,
+        onClick: goHome,
+      },
+      icon('ArrowLeft', 'h-4 w-4'),
+      'All tools'
+    ),
+    siblingPills
+  );
 
   if (isEditing) {
     const compactHeader = el(
       'div',
-      { className: 'mb-4 flex flex-wrap items-center justify-between gap-3' },
+      { className: 'mb-4 flex items-center gap-3' },
       el(
         'div',
-        { className: 'flex items-center gap-3' },
-        el(
-          'div',
-          { className: `flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tool.badgeClass}` },
-          icon(tool.icon, 'h-5 w-5')
-        ),
-        el(
-          'div',
-          {},
-          el('h1', { className: 'text-xl font-bold leading-tight tracking-tight text-neutral-900 dark:text-neutral-100' }, tool.title),
-          el('p', { className: 'text-xs text-neutral-500 dark:text-neutral-400' }, tool.description)
-        )
+        { className: `flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tool.badgeClass}` },
+        icon(tool.icon, 'h-5 w-5')
       ),
       el(
-        'button',
-        {
-          type: 'button',
-          className: `inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-neutral-500 transition-colors hover:bg-neutral-200/60 dark:text-neutral-400 dark:hover:bg-carbon-800 ${tool.theme.titleHoverClass}`,
-          onClick: goHome,
-        },
-        icon('ArrowLeft', 'h-4 w-4'),
-        'All tools'
+        'div',
+        {},
+        el('h1', { className: 'font-display text-xl font-bold leading-tight tracking-tight text-neutral-900 dark:text-neutral-100' }, tool.title),
+        el('p', { className: 'text-xs text-neutral-500 dark:text-neutral-400' }, tool.description)
       )
     );
 
@@ -1341,23 +1289,12 @@ function renderToolView(tool) {
       rightCol
     );
 
-    container.append(compactHeader, card);
+    container.append(toolTopBar, compactHeader, card);
     renderControls(tool);
     return container;
   }
 
   previewSlot = null;
-
-  const backBtn = el(
-    'button',
-    {
-      type: 'button',
-      className: `mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 transition-colors dark:text-neutral-400 ${tool.theme.titleHoverClass}`,
-      onClick: goHome,
-    },
-    icon('ArrowLeft', 'h-4 w-4'),
-    'All tools'
-  );
 
   const header = el(
     'div',
@@ -1370,12 +1307,12 @@ function renderToolView(tool) {
     el(
       'div',
       {},
-      el('h1', { className: 'text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100' }, tool.title),
+      el('h1', { className: 'font-display text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100' }, tool.title),
       el('p', { className: 'mt-1 text-sm text-neutral-500 dark:text-neutral-400' }, tool.description)
     )
   );
 
-  container.append(backBtn, header);
+  container.append(toolTopBar, header);
 
   if (isBusy) {
     destroyTrimEditor();
@@ -1442,23 +1379,11 @@ function renderMain() {
 }
 
 function renderAll() {
-  renderTopNav();
   renderMain();
 }
 
 function buildShell() {
   clear(root);
-
-  navLinksEl = el('nav', {
-    className: 'hidden min-w-0 items-center gap-0.5 overflow-x-auto no-scrollbar lg:flex',
-    'aria-label': 'Primary navigation',
-  });
-
-  mobileNavEl = el('nav', {
-    className:
-      'flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-neutral-100 px-4 py-2 dark:border-carbon-800 lg:hidden',
-    'aria-label': 'Mobile navigation',
-  });
 
   themeBtnIconSlot = el('span', { className: 'flex items-center justify-center' });
 
@@ -1506,48 +1431,59 @@ function buildShell() {
     'header',
     {
       className:
-        'sticky top-0 z-40 border-b border-neutral-200 bg-white/95 shadow-sm backdrop-blur dark:border-carbon-800 dark:bg-carbon-900/95',
+        'sticky top-0 z-40 border-b border-neutral-200/70 bg-[#f8f8fb]/85 backdrop-blur-md dark:border-carbon-800/80 dark:bg-carbon-950/85',
     },
     el(
       'div',
-      { className: 'mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-4 sm:h-16 sm:px-6 lg:gap-4 lg:px-8' },
+      { className: 'mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8' },
       el(
         'button',
         {
           type: 'button',
-          className:
-            'flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap text-lg font-bold text-violet-600 transition-opacity hover:opacity-85 dark:text-violet-400 sm:text-xl',
+          className: 'group flex shrink-0 cursor-pointer items-center gap-2.5 whitespace-nowrap',
           onClick: goHome,
         },
         el('img', {
           src: '/icons/icon.svg',
           alt: '',
-          className: 'h-7 w-7 shrink-0 rounded-lg',
+          className:
+            'h-8 w-8 shrink-0 rounded-[9px] shadow-sm ring-1 ring-black/5 transition-transform duration-150 group-hover:scale-[1.03] dark:ring-white/10',
           'aria-hidden': 'true',
         }),
-        el('span', {}, 'Media Local Suite')
+        el(
+          'span',
+          { className: 'font-display flex items-baseline gap-1.5 text-[18px] leading-none tracking-[-0.03em]' },
+          el('span', { className: 'font-bold text-neutral-900 dark:text-white' }, 'Media'),
+          el(
+            'span',
+            {
+              className:
+                'font-medium text-neutral-500 transition-colors group-hover:text-violet-600 dark:text-neutral-400 dark:group-hover:text-violet-400',
+            },
+            'Local Suite'
+          )
+        )
       ),
-      navLinksEl,
       el(
         'div',
-        { className: 'flex shrink-0 items-center gap-1.5 sm:gap-2' },
+        { className: 'flex shrink-0 items-center gap-2' },
         el(
           'button',
           {
             type: 'button',
             className:
-              'inline-flex items-center gap-2 rounded-lg border border-neutral-200 bg-neutral-100/80 px-2.5 py-1.5 text-sm text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-800 dark:border-carbon-700 dark:bg-carbon-800/80 dark:text-neutral-400 dark:hover:border-carbon-600 dark:hover:text-neutral-100 sm:px-3',
+              'inline-flex h-9 items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 text-sm text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 dark:border-carbon-800 dark:bg-carbon-900 dark:text-neutral-400 dark:hover:border-carbon-700 dark:hover:text-neutral-100',
             'aria-label': 'Open command palette',
             title: 'Quick search (Ctrl+K)',
             onClick: () => commandPalette.open(),
           },
           icon('Search', 'h-4 w-4'),
-          el('span', { className: 'hidden text-xs font-medium xl:inline' }, 'Search'),
+          el('span', { className: 'hidden text-xs font-medium sm:inline' }, 'Search'),
           el(
             'kbd',
             {
               className:
-                'hidden items-center rounded border border-neutral-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-neutral-500 dark:border-carbon-700 dark:bg-carbon-900 dark:text-neutral-400 sm:inline-flex',
+                'hidden items-center rounded border border-neutral-200 bg-neutral-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-neutral-500 dark:border-carbon-700 dark:bg-carbon-850 dark:text-neutral-400 sm:inline-flex',
             },
             'Ctrl K'
           )
@@ -1557,7 +1493,7 @@ function buildShell() {
           {
             type: 'button',
             className:
-              'shrink-0 rounded-lg p-2 text-neutral-600 transition-colors hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-carbon-800',
+              'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-200/60 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-carbon-850 dark:hover:text-neutral-100',
             'aria-label': 'Toggle dark mode',
             title: 'Toggle dark mode',
             onClick: toggleTheme,
@@ -1565,8 +1501,7 @@ function buildShell() {
           themeBtnIconSlot
         )
       )
-    ),
-    mobileNavEl
+    )
   );
 
   mainEl = el('main', { className: 'flex-1' });
