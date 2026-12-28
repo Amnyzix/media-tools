@@ -604,14 +604,14 @@ function renderHomeView() {
               {
                 type: 'button',
                 className:
-                  'group flex w-full items-start gap-4 rounded-2xl border border-neutral-200/75 bg-white p-4 text-left shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-150 hover:border-violet-400 hover:shadow-[0_6px_18px_-6px_rgba(124,58,237,0.18)] dark:border-carbon-800 dark:bg-carbon-900 dark:hover:border-violet-600 sm:p-5',
+                  'group flex w-full items-start gap-4 rounded-2xl border border-neutral-200/75 bg-white p-4 text-left shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors duration-150 hover:border-neutral-300 hover:bg-neutral-50/40 dark:border-carbon-800 dark:bg-carbon-900 dark:hover:border-carbon-600 dark:hover:bg-carbon-850/60 sm:p-5',
                 onClick: () => selectTool(tool.id),
               },
               el(
                 'div',
                 {
                   className:
-                    'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-neutral-200/80 bg-neutral-50 text-neutral-700 transition-all duration-150 group-hover:border-violet-600 group-hover:bg-violet-600 group-hover:text-white dark:border-carbon-700 dark:bg-carbon-850 dark:text-neutral-200 dark:group-hover:border-violet-500 dark:group-hover:bg-violet-600 dark:group-hover:text-white',
+                    'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-neutral-200/80 bg-neutral-50 text-neutral-700 transition-colors duration-150 group-hover:border-neutral-300 group-hover:text-violet-600 dark:border-carbon-700 dark:bg-carbon-850 dark:text-neutral-200 dark:group-hover:border-carbon-600 dark:group-hover:text-violet-400',
                 },
                 icon(tool.icon, 'h-6 w-6')
               ),
@@ -622,7 +622,7 @@ function renderHomeView() {
                   'div',
                   {
                     className:
-                      'font-display text-[17px] font-semibold leading-snug tracking-[-0.015em] text-neutral-900 transition-colors group-hover:text-violet-700 dark:text-neutral-100 dark:group-hover:text-violet-300 sm:text-[18px]',
+                      'font-display text-[17px] font-semibold leading-snug tracking-[-0.015em] text-neutral-900 dark:text-neutral-100 sm:text-[18px]',
                   },
                   tool.title
                 ),
