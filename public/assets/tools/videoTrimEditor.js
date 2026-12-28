@@ -4,6 +4,11 @@ import { parseTimecodeClient } from './audioTrimEditor.js';
 export { parseTimecodeClient };
 
 const ACCENT_STYLES = {
+  violet: {
+    handle: 'bg-violet-600 hover:bg-violet-500 dark:bg-violet-500 dark:hover:bg-violet-400',
+    band: 'border-y-2 border-violet-500 bg-violet-500/10 dark:border-violet-400 dark:bg-violet-500/15',
+    label: 'text-violet-600 dark:text-violet-300',
+  },
   cyan: {
     handle: 'bg-cyan-600 hover:bg-cyan-500 dark:bg-cyan-500 dark:hover:bg-cyan-400',
     band: 'border-y-2 border-cyan-500 bg-cyan-500/10 dark:border-cyan-400 dark:bg-cyan-500/15',
@@ -20,13 +25,13 @@ export function createVideoTrimEditor({
   src,
   filename = 'Video',
   theme,
-  accentKey = 'cyan',
+  accentKey = 'violet',
   startSec = null,
   endSec = null,
   onRangeChange,
   onMetadataReady,
 }) {
-  const accent = ACCENT_STYLES[accentKey] || ACCENT_STYLES.cyan;
+  const accent = ACCENT_STYLES[accentKey] || ACCENT_STYLES.violet;
 
   let duration = 0;
   let start = 0;

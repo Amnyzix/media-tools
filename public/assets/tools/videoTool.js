@@ -270,7 +270,7 @@ export function createVideoControls(tool, state) {
 
   // Trim Video & Video to GIF share the interactive video timeline editor.
   const isGif = tool.action === 'gif';
-  const accentKey = isGif ? 'fuchsia' : 'cyan';
+  const accentKey = 'violet';
 
   if (state.options.start === undefined) state.options.start = '00:00';
   if (state.options.end === undefined) {

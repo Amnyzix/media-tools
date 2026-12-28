@@ -56,6 +56,28 @@ const USED_ICONS = [
   'ImagePlay',
 ];
 
+async function vendorFonts() {
+  const fontsDir = path.join(assetsDir, 'fonts');
+  await fs.mkdir(fontsDir, { recursive: true });
+  const fontFiles = [
+    [
+      path.join(rootDir, 'node_modules', '@fontsource-variable', 'bricolage-grotesque', 'files', 'bricolage-grotesque-latin-wght-normal.woff2'),
+      path.join(fontsDir, 'bricolage-grotesque-latin-wght-normal.woff2'),
+    ],
+    [
+      path.join(rootDir, 'node_modules', '@fontsource-variable', 'plus-jakarta-sans', 'files', 'plus-jakarta-sans-latin-wght-normal.woff2'),
+      path.join(fontsDir, 'plus-jakarta-sans-latin-wght-normal.woff2'),
+    ],
+    [
+      path.join(rootDir, 'node_modules', '@fontsource-variable', 'jetbrains-mono', 'files', 'jetbrains-mono-latin-wght-normal.woff2'),
+      path.join(fontsDir, 'jetbrains-mono-latin-wght-normal.woff2'),
+    ],
+  ];
+  for (const [src, dest] of fontFiles) {
+    await fs.copyFile(src, dest);
+  }
+}
+
 async function buildTailwind() {
   const inputCss = path.join(rootDir, 'src', 'styles', 'input.css');
   const outputCss = path.join(assetsDir, 'styles.css');
@@ -152,6 +174,7 @@ async function writeAssetManifest() {
 }
 
 async function main() {
+  await vendorFonts();
   await buildTailwind();
   await vendorLucideIcons();
   const manifest = await writeAssetManifest();
