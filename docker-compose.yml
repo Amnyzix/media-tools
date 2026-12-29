@@ -1,6 +1,6 @@
 services:
   media-tools:
-    image: ghcr.io/amnyzix/media-tools:latest
+    image: ghcr.io/local-suite/media-tools:latest
     container_name: media-tools
     restart: unless-stopped
     ports:

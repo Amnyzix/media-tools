@@ -40,7 +40,7 @@ docker compose up -d
 
 Open `http://localhost:3020`.
 
-Default image: `ghcr.io/amnyzix/media-tools:latest` (multi-arch `linux/amd64` and `linux/arm64`, labeled for Watchtower).
+Default image: `ghcr.io/local-suite/media-tools:latest` (multi-arch `linux/amd64` and `linux/arm64`, labeled for Watchtower).
 
 ## Environment Variables
 
