@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { copyFonts } from 'local-suite-ui/copy-fonts';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -55,29 +56,6 @@ const USED_ICONS = [
   'CornerDownLeft',
   'ImagePlay',
 ];
-
-async function vendorFonts() {
-  const fontsDir = path.join(assetsDir, 'fonts');
-  await fs.rm(fontsDir, { recursive: true, force: true });
-  await fs.mkdir(fontsDir, { recursive: true });
-  const fontFiles = [
-    [
-      path.join(rootDir, 'node_modules', '@fontsource-variable', 'newsreader', 'files', 'newsreader-latin-opsz-normal.woff2'),
-      path.join(fontsDir, 'newsreader-latin-opsz-normal.woff2'),
-    ],
-    [
-      path.join(rootDir, 'node_modules', '@fontsource-variable', 'dm-sans', 'files', 'dm-sans-latin-opsz-normal.woff2'),
-      path.join(fontsDir, 'dm-sans-latin-opsz-normal.woff2'),
-    ],
-    [
-      path.join(rootDir, 'node_modules', '@fontsource-variable', 'jetbrains-mono', 'files', 'jetbrains-mono-latin-wght-normal.woff2'),
-      path.join(fontsDir, 'jetbrains-mono-latin-wght-normal.woff2'),
-    ],
-  ];
-  for (const [src, dest] of fontFiles) {
-    await fs.copyFile(src, dest);
-  }
-}
 
 async function buildTailwind() {
   const inputCss = path.join(rootDir, 'src', 'styles', 'input.css');
@@ -175,7 +153,7 @@ async function writeAssetManifest() {
 }
 
 async function main() {
-  await vendorFonts();
+  copyFonts(path.join(assetsDir, 'fonts'));
   await buildTailwind();
   await vendorLucideIcons();
   const manifest = await writeAssetManifest();
