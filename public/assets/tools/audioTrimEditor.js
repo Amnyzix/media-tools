@@ -143,7 +143,7 @@ export function createAudioTrimEditor({
     {
       dataset: { handle: 'start' },
       className:
-        'absolute bottom-0 top-0 z-20 flex w-3.5 -translate-x-1/2 cursor-ew-resize items-center justify-center rounded-l-md bg-violet-600 shadow-lg transition-colors hover:bg-violet-500 dark:bg-violet-500 dark:hover:bg-violet-400',
+        'absolute bottom-0 top-0 z-20 flex w-3.5 -translate-x-1/2 cursor-ew-resize items-center justify-center rounded-l-md bg-accent shadow-lg transition-colors hover:bg-accent-hover',
       style: { touchAction: 'none' },
       title: 'Drag to set start time',
     },
@@ -155,7 +155,7 @@ export function createAudioTrimEditor({
     {
       dataset: { handle: 'end' },
       className:
-        'absolute bottom-0 top-0 z-20 flex w-3.5 -translate-x-1/2 cursor-ew-resize items-center justify-center rounded-r-md bg-violet-600 shadow-lg transition-colors hover:bg-violet-500 dark:bg-violet-500 dark:hover:bg-violet-400',
+        'absolute bottom-0 top-0 z-20 flex w-3.5 -translate-x-1/2 cursor-ew-resize items-center justify-center rounded-r-md bg-accent shadow-lg transition-colors hover:bg-accent-hover',
       style: { touchAction: 'none' },
       title: 'Drag to set end time',
     },
@@ -165,7 +165,7 @@ export function createAudioTrimEditor({
   const selectionBand = el('div', {
     dataset: { handle: 'move' },
     className:
-      'absolute bottom-0 top-0 z-10 cursor-grab border-y-2 border-violet-500 bg-violet-500/10 active:cursor-grabbing dark:border-violet-400 dark:bg-violet-500/15',
+      'absolute bottom-0 top-0 z-10 cursor-grab border-y-2 border-accent bg-accent/10 active:cursor-grabbing dark:bg-accent/15',
     style: { left: '0%', width: '100%', touchAction: 'none' },
     title: 'Drag to slide selected segment',
   });
@@ -186,9 +186,9 @@ export function createAudioTrimEditor({
     playheadEl
   );
 
-  const startLabel = el('span', { className: 'font-mono text-[11px] font-medium tabular-nums text-violet-600 dark:text-violet-300' }, 'Start: 00:00.0');
+  const startLabel = el('span', { className: 'font-mono text-[11px] font-medium tabular-nums text-accent' }, 'Start: 00:00.0');
   const selLabel = el('span', { className: 'font-mono text-[11px] font-medium tabular-nums text-neutral-900 dark:text-neutral-100' }, 'Selection: 00:00.0');
-  const endLabel = el('span', { className: 'font-mono text-[11px] font-medium tabular-nums text-violet-600 dark:text-violet-300' }, 'End: 00:00.0');
+  const endLabel = el('span', { className: 'font-mono text-[11px] font-medium tabular-nums text-accent' }, 'End: 00:00.0');
 
   const modeHint = el(
     'span',
@@ -344,7 +344,8 @@ export function createAudioTrimEditor({
     const maxBarH = cssH - 18;
 
     const isDark = document.documentElement.classList.contains('dark');
-    const activeBarColor = isDark ? '#a78bfa' : '#7c3aed';
+    const accentRgb = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim();
+    const activeBarColor = accentRgb ? `rgb(${accentRgb})` : isDark ? '#f472b6' : '#be185d';
     const inactiveBarColor = isDark ? '#3a3a46' : '#d4d4dc';
 
     for (let i = 0; i < totalBars; i += 1) {

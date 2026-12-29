@@ -503,7 +503,7 @@ function renderMetadataInspector(theme, report) {
               {
                 className: `rounded px-2 py-0.5 font-mono text-[10px] font-medium ${
                   meta?.hasAny
-                    ? 'bg-violet-100 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300'
+                    ? 'bg-accent/10 text-accent dark:bg-accent/15'
                     : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
                 }`,
               },

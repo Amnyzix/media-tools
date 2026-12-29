@@ -32,11 +32,11 @@ export function attachGlobalSmartDrop({ onFilesDropped }) {
       'div',
       {
         className:
-          'flex w-full max-w-md flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-violet-500 bg-white/95 p-10 text-center text-neutral-900 shadow-2xl dark:bg-carbon-900/95 dark:text-neutral-100',
+          'flex w-full max-w-md flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-accent bg-white/95 p-10 text-center text-neutral-900 shadow-2xl dark:bg-carbon-900/95 dark:text-neutral-100',
       },
       el(
         'div',
-        { className: 'rounded-full border border-violet-200 bg-violet-50 p-4 text-violet-600 dark:border-violet-900/60 dark:bg-violet-950/60 dark:text-violet-400' },
+        { className: 'rounded-full border border-accent/25 bg-accent/10 p-4 text-accent dark:border-accent/30 dark:bg-accent/15' },
         icon('FolderInput', 'h-8 w-8')
       ),
       el('h2', { className: 'text-lg font-semibold' }, 'Drop media files to get started'),

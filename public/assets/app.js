@@ -582,7 +582,7 @@ function renderHomeView() {
           el(
             'div',
             { className: 'flex items-center gap-2' },
-            icon(group.icon, 'h-[18px] w-[18px] text-violet-600 dark:text-violet-400'),
+            icon(group.icon, 'h-[18px] w-[18px] text-accent'),
             el(
               'h2',
               { className: 'font-display text-[13px] font-bold uppercase tracking-[0.12em] text-neutral-600 dark:text-neutral-300' },
@@ -611,7 +611,7 @@ function renderHomeView() {
                 'div',
                 {
                   className:
-                    'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-neutral-200/80 bg-neutral-50 text-neutral-700 transition-colors duration-150 group-hover:border-neutral-300 group-hover:text-violet-600 dark:border-carbon-700 dark:bg-carbon-850 dark:text-neutral-200 dark:group-hover:border-carbon-600 dark:group-hover:text-violet-400',
+                    'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-carbon-200 bg-carbon-100/70 text-carbon-700 transition-colors duration-150 group-hover:border-accent/35 group-hover:bg-accent/10 group-hover:text-accent dark:border-carbon-700 dark:bg-carbon-850 dark:text-carbon-200 dark:group-hover:border-accent/40 dark:group-hover:bg-accent/15 dark:group-hover:text-accent',
                 },
                 icon(tool.icon, 'h-6 w-6')
               ),
@@ -1431,7 +1431,7 @@ function buildShell() {
     'header',
     {
       className:
-        'sticky top-0 z-40 border-b border-neutral-200/70 bg-[#f8f8fb]/85 backdrop-blur-md dark:border-carbon-800/80 dark:bg-carbon-950/85',
+        'sticky top-0 z-40 border-b border-neutral-200/70 bg-[#f6f6f7]/85 backdrop-blur-md dark:border-carbon-800/80 dark:bg-carbon-950/85',
     },
     el(
       'div',
@@ -1458,7 +1458,7 @@ function buildShell() {
             'span',
             {
               className:
-                'font-medium text-neutral-500 transition-colors group-hover:text-violet-600 dark:text-neutral-400 dark:group-hover:text-violet-400',
+                'font-medium text-carbon-500 transition-colors group-hover:text-accent dark:text-carbon-400',
             },
             'Local Suite'
           )

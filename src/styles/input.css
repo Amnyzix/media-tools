@@ -28,14 +28,17 @@
 
 @layer base {
   :root {
-    --surface-bg: #f8f8fb;
+    --surface-bg: #f6f6f7;
     --surface-panel: #ffffff;
-    --surface-subtle: #f4f4f6;
-    --surface-border: #e7e7ec;
+    --surface-subtle: #efeff2;
+    --surface-border: #e4e4e9;
     --text-primary: #141418;
-    --text-secondary: #5c5c66;
+    --text-secondary: #585864;
     --text-muted: #8a8a94;
-    --accent-bg: #7c3aed;
+
+    /* Rouge Studio (change uniquement ces 3 lignes pour tester une autre couleur) */
+    --accent-rgb: 190 24 93;
+    --accent-hover-rgb: 157 23 77;
     --accent-fg: #ffffff;
   }
 
@@ -47,8 +50,11 @@
     --text-primary: #f4f4f6;
     --text-secondary: #a0a0ab;
     --text-muted: #6e6e7a;
-    --accent-bg: #7c3aed;
-    --accent-fg: #ffffff;
+
+    /* Rouge Studio (dark) */
+    --accent-rgb: 244 114 182;
+    --accent-hover-rgb: 249 168 212; 
+    --accent-fg: #0c0c0e;
   }
 
   html,
@@ -59,45 +65,35 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  body {
-    background-image: radial-gradient(ellipse 65% 40% at 50% -10%, rgba(124, 58, 237, 0.08), transparent 70%);
-    background-repeat: no-repeat;
-  }
-
-  html.dark body {
-    background-image: radial-gradient(ellipse 65% 42% at 50% -10%, rgba(139, 92, 246, 0.14), transparent 70%);
-    background-repeat: no-repeat;
-  }
-
   *:focus-visible {
-    outline: 2px solid #7c3aed;
+    outline: 2px solid rgb(var(--accent-rgb));
     outline-offset: 2px;
   }
 }
 
 @layer components {
   .mls-card {
-    @apply rounded-2xl border border-neutral-200/80 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.03)] dark:border-carbon-800 dark:bg-carbon-900;
+    @apply rounded-xl border border-carbon-200 bg-white dark:border-carbon-800 dark:bg-carbon-900;
   }
 
   .mls-panel-subtle {
-    @apply rounded-xl border border-neutral-200/80 bg-neutral-50 dark:border-carbon-800 dark:bg-carbon-850;
+    @apply rounded-lg border border-carbon-200 bg-carbon-100/70 dark:border-carbon-800 dark:bg-carbon-850;
   }
 
   .mls-btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .mls-btn-primary {
-    @apply mls-btn bg-violet-600 text-white hover:bg-violet-700 dark:bg-violet-600 dark:text-white dark:hover:bg-violet-500;
+    @apply mls-btn bg-accent text-accent-fg hover:bg-accent-hover;
   }
 
   .mls-btn-secondary {
-    @apply mls-btn border border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-100 dark:border-carbon-700 dark:bg-carbon-850 dark:text-neutral-100 dark:hover:bg-carbon-800;
+    @apply mls-btn border border-carbon-300 bg-white text-carbon-900 hover:bg-carbon-100 dark:border-carbon-700 dark:bg-carbon-850 dark:text-carbon-100 dark:hover:bg-carbon-800;
   }
 
   .mls-btn-ghost {
-    @apply mls-btn text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-carbon-800 dark:hover:text-neutral-100;
+    @apply mls-btn text-carbon-500 hover:bg-carbon-100 hover:text-carbon-900 dark:text-carbon-400 dark:hover:bg-carbon-800 dark:hover:text-carbon-100;
   }
 
   .mls-btn-danger {
@@ -105,19 +101,19 @@
   }
 
   .mls-input {
-    @apply w-full rounded-xl border border-neutral-300 bg-white px-3.5 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none dark:border-carbon-700 dark:bg-carbon-850 dark:text-neutral-100 dark:placeholder:text-neutral-500;
+    @apply w-full rounded-lg border border-carbon-300 bg-white px-3.5 py-2 text-sm text-carbon-900 placeholder:text-carbon-400 focus:border-accent focus:outline-none dark:border-carbon-700 dark:bg-carbon-850 dark:text-carbon-100 dark:placeholder:text-carbon-500;
   }
 
   .mls-label {
-    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400;
+    @apply mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-wider text-carbon-500 dark:text-carbon-400;
   }
 
   .mls-chip {
-    @apply inline-flex items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 px-3.5 py-2 text-sm font-medium text-neutral-700 transition-colors dark:border-carbon-700 dark:bg-carbon-850 dark:text-neutral-300;
+    @apply inline-flex items-center justify-center rounded-lg border border-carbon-200 bg-carbon-100 px-3.5 py-2 text-sm font-medium text-carbon-700 transition-colors dark:border-carbon-700 dark:bg-carbon-850 dark:text-carbon-300;
   }
 
   .mls-chip-active {
-    @apply border-violet-600 bg-violet-600 text-white hover:border-violet-700 hover:bg-violet-700 hover:text-white dark:border-violet-500 dark:bg-violet-600 dark:text-white dark:hover:bg-violet-500 dark:hover:text-white;
+    @apply border-accent bg-accent text-accent-fg hover:border-accent-hover hover:bg-accent-hover hover:text-accent-fg;
   }
 }
 
@@ -126,7 +122,7 @@
   appearance: none;
   height: 6px;
   border-radius: 9999px;
-  background: #d4d4d4;
+  background: #d4d4dc;
 }
 
 .dark .mls-range {
@@ -139,14 +135,13 @@
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #7c3aed;
+  background: rgb(var(--accent-rgb));
   border: 2px solid #ffffff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   cursor: pointer;
 }
 
 .dark .mls-range::-webkit-slider-thumb {
-  background: #8b5cf6;
   border: 2px solid #0c0c0e;
 }
 
@@ -154,14 +149,13 @@
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #7c3aed;
+  background: rgb(var(--accent-rgb));
   border: 2px solid #ffffff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   cursor: pointer;
 }
 
 .dark .mls-range::-moz-range-thumb {
-  background: #8b5cf6;
   border: 2px solid #0c0c0e;
 }
 

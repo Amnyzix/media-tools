@@ -5,6 +5,11 @@ export default {
   theme: {
     extend: {
       colors: {
+        accent: {
+          DEFAULT: 'rgb(var(--accent-rgb) / <alpha-value>)',
+          hover: 'rgb(var(--accent-hover-rgb) / <alpha-value>)',
+          fg: 'var(--accent-fg)',
+        },
         carbon: {
           950: '#0c0c0e',
           900: '#141417',
