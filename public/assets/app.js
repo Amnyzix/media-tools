@@ -563,7 +563,7 @@ function triggerDownload() {
 
 function renderHomeView() {
   const container = el('div', {
-    className: 'mx-auto w-full max-w-7xl px-5 py-6 sm:px-8 sm:py-8 animate-fadeIn',
+    className: 'mx-auto w-full max-w-7xl px-5 py-7 sm:px-8 sm:py-9 animate-fadeIn',
   });
 
   const pillars = el(
@@ -578,20 +578,22 @@ function renderHomeView() {
         { className: 'flex flex-col' },
         el(
           'div',
-          { className: 'mb-4 flex items-center justify-between border-b border-neutral-200/80 pb-3 dark:border-carbon-800' },
+          {
+            className: 'mls-pillar-banner mb-3.5 flex items-center justify-between rounded-xl px-4 py-3 text-white shadow-sm',
+          },
           el(
             'div',
-            { className: 'flex items-center gap-2' },
-            icon(group.icon, 'h-[18px] w-[18px] text-accent'),
+            { className: 'flex items-center gap-2.5' },
+            icon(group.icon, 'h-[18px] w-[18px] text-white/90'),
             el(
               'h2',
-              { className: 'font-display text-[13px] font-bold uppercase tracking-[0.12em] text-neutral-600 dark:text-neutral-300' },
+              { className: 'font-display text-[20px] font-medium leading-none tracking-[-0.01em] text-white' },
               group.label
             )
           ),
           el(
             'span',
-            { className: 'font-mono text-xs tabular-nums text-neutral-400 dark:text-neutral-500' },
+            { className: 'rounded-md bg-white/15 px-2 py-0.5 font-mono text-xs font-medium tabular-nums text-white/90' },
             String(groupTools.length)
           )
         ),
@@ -604,14 +606,14 @@ function renderHomeView() {
               {
                 type: 'button',
                 className:
-                  'group flex w-full items-start gap-4 rounded-2xl border border-neutral-200/75 bg-white p-4 text-left shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors duration-150 hover:border-neutral-300 hover:bg-neutral-50/40 dark:border-carbon-800 dark:bg-carbon-900 dark:hover:border-carbon-600 dark:hover:bg-carbon-850/60 sm:p-5',
+                  'group flex w-full items-start gap-4 rounded-2xl border border-neutral-200/75 bg-white p-4 text-left shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors duration-150 hover:border-accent/35 hover:shadow-sm dark:border-carbon-800 dark:bg-carbon-900 dark:hover:border-accent/40 dark:hover:bg-carbon-850/60 sm:p-5',
                 onClick: () => selectTool(tool.id),
               },
               el(
                 'div',
                 {
                   className:
-                    'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-carbon-200 bg-carbon-100/70 text-carbon-700 transition-colors duration-150 group-hover:border-accent/35 group-hover:bg-accent/10 group-hover:text-accent dark:border-carbon-700 dark:bg-carbon-850 dark:text-carbon-200 dark:group-hover:border-accent/40 dark:group-hover:bg-accent/15 dark:group-hover:text-accent',
+                    'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent/[0.08] text-accent ring-1 ring-inset ring-accent/15 transition-colors duration-150 group-hover:bg-accent/[0.15] group-hover:ring-accent/25 dark:bg-accent/15 dark:text-accent dark:ring-accent/20 dark:group-hover:bg-accent/25 dark:group-hover:ring-accent/35',
                 },
                 icon(tool.icon, 'h-6 w-6')
               ),
@@ -622,7 +624,7 @@ function renderHomeView() {
                   'div',
                   {
                     className:
-                      'font-display text-[17px] font-semibold leading-snug tracking-[-0.015em] text-neutral-900 dark:text-neutral-100 sm:text-[18px]',
+                      'font-display text-[17px] font-medium leading-snug tracking-[-0.01em] text-neutral-900 dark:text-neutral-100 sm:text-[18px]',
                   },
                   tool.title
                 ),
@@ -1209,7 +1211,7 @@ function renderToolView(tool) {
       el(
         'div',
         {},
-        el('h1', { className: 'font-display text-xl font-bold leading-tight tracking-tight text-neutral-900 dark:text-neutral-100' }, tool.title),
+        el('h1', { className: 'font-display text-[22px] font-semibold leading-tight tracking-[-0.015em] text-neutral-900 dark:text-neutral-100' }, tool.title),
         el('p', { className: 'text-xs text-neutral-500 dark:text-neutral-400' }, tool.description)
       )
     );
@@ -1307,7 +1309,7 @@ function renderToolView(tool) {
     el(
       'div',
       {},
-      el('h1', { className: 'font-display text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100' }, tool.title),
+      el('h1', { className: 'font-display text-[28px] font-semibold leading-tight tracking-[-0.02em] text-neutral-900 dark:text-neutral-100' }, tool.title),
       el('p', { className: 'mt-1 text-sm text-neutral-500 dark:text-neutral-400' }, tool.description)
     )
   );
@@ -1430,8 +1432,7 @@ function buildShell() {
   const header = el(
     'header',
     {
-      className:
-        'sticky top-0 z-40 border-b border-neutral-200/70 bg-[#f6f6f7]/85 backdrop-blur-md dark:border-carbon-800/80 dark:bg-carbon-950/85',
+      className: 'mls-header sticky top-0 z-40 shadow-sm',
     },
     el(
       'div',
@@ -1447,18 +1448,18 @@ function buildShell() {
           src: '/icons/icon.svg',
           alt: '',
           className:
-            'h-8 w-8 shrink-0 rounded-[9px] shadow-sm ring-1 ring-black/5 transition-transform duration-150 group-hover:scale-[1.03] dark:ring-white/10',
+            'h-8 w-8 shrink-0 rounded-[9px] shadow-sm ring-1 ring-white/30 transition-transform duration-150 group-hover:scale-[1.03]',
           'aria-hidden': 'true',
         }),
         el(
           'span',
-          { className: 'font-display flex items-baseline gap-1.5 text-[18px] leading-none tracking-[-0.03em]' },
-          el('span', { className: 'font-bold text-neutral-900 dark:text-white' }, 'Media'),
+          { className: 'font-display flex items-baseline gap-1.5 text-[20px] leading-none tracking-[-0.02em]' },
+          el('span', { className: 'font-semibold text-white' }, 'Media'),
           el(
             'span',
             {
               className:
-                'font-medium text-carbon-500 transition-colors group-hover:text-accent dark:text-carbon-400',
+                'font-normal text-white/80 transition-colors group-hover:text-white',
             },
             'Local Suite'
           )
@@ -1472,7 +1473,7 @@ function buildShell() {
           {
             type: 'button',
             className:
-              'inline-flex h-9 items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 text-sm text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 dark:border-carbon-800 dark:bg-carbon-900 dark:text-neutral-400 dark:hover:border-carbon-700 dark:hover:text-neutral-100',
+              'inline-flex h-9 items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-3 text-sm text-white/90 transition-colors hover:border-white/35 hover:bg-white/20 hover:text-white',
             'aria-label': 'Open command palette',
             title: 'Quick search (Ctrl+K)',
             onClick: () => commandPalette.open(),
@@ -1483,7 +1484,7 @@ function buildShell() {
             'kbd',
             {
               className:
-                'hidden items-center rounded border border-neutral-200 bg-neutral-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-neutral-500 dark:border-carbon-700 dark:bg-carbon-850 dark:text-neutral-400 sm:inline-flex',
+                'hidden items-center rounded border border-white/20 bg-black/15 px-1.5 py-0.5 font-mono text-[10px] font-medium text-white/85 sm:inline-flex',
             },
             'Ctrl K'
           )
@@ -1493,7 +1494,7 @@ function buildShell() {
           {
             type: 'button',
             className:
-              'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-200/60 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-carbon-850 dark:hover:text-neutral-100',
+              'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition-colors hover:bg-white/15 hover:text-white',
             'aria-label': 'Toggle dark mode',
             title: 'Toggle dark mode',
             onClick: toggleTheme,

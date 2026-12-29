@@ -132,8 +132,9 @@ export function createCommandPalette({ getCommands }) {
         el(
           'div',
           {
-            className:
-              'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-neutral-100 dark:bg-carbon-800',
+            className: active
+              ? 'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent dark:bg-accent/20'
+              : 'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/[0.08] text-accent dark:bg-accent/15',
           },
           icon(cmd.icon || 'ArrowRightLeft', 'h-4 w-4')
         ),

@@ -58,15 +58,16 @@ const USED_ICONS = [
 
 async function vendorFonts() {
   const fontsDir = path.join(assetsDir, 'fonts');
+  await fs.rm(fontsDir, { recursive: true, force: true });
   await fs.mkdir(fontsDir, { recursive: true });
   const fontFiles = [
     [
-      path.join(rootDir, 'node_modules', '@fontsource-variable', 'bricolage-grotesque', 'files', 'bricolage-grotesque-latin-wght-normal.woff2'),
-      path.join(fontsDir, 'bricolage-grotesque-latin-wght-normal.woff2'),
+      path.join(rootDir, 'node_modules', '@fontsource-variable', 'newsreader', 'files', 'newsreader-latin-opsz-normal.woff2'),
+      path.join(fontsDir, 'newsreader-latin-opsz-normal.woff2'),
     ],
     [
-      path.join(rootDir, 'node_modules', '@fontsource-variable', 'plus-jakarta-sans', 'files', 'plus-jakarta-sans-latin-wght-normal.woff2'),
-      path.join(fontsDir, 'plus-jakarta-sans-latin-wght-normal.woff2'),
+      path.join(rootDir, 'node_modules', '@fontsource-variable', 'dm-sans', 'files', 'dm-sans-latin-opsz-normal.woff2'),
+      path.join(fontsDir, 'dm-sans-latin-opsz-normal.woff2'),
     ],
     [
       path.join(rootDir, 'node_modules', '@fontsource-variable', 'jetbrains-mono', 'files', 'jetbrains-mono-latin-wght-normal.woff2'),
